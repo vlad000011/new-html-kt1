@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Издательство «владик» — книги</title>
+  <meta name="description" content="Семантически корректный каркас сайта для книжного издательства: шапка, навигация, основные разделы, карточки книг, события и контакты." />
+</head>
+<body>
+  <!-- header: семантическая «шапка» сайта. Содержит название и верхнюю навигацию. -->
+  <header>
+    <h1>Издательство имени меня любимого «владик»</h1>
+
+    <!-- nav: основная навигация по разделам сайта. Позволяет вспомогательным технологиям распознать меню. -->
+    <nav aria-label="Главная навигация">
+      <ul>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#new">Новинки</a></li>
+        <li><a href="#authors">Авторы</a></li>
+        <li><a href="#events">События</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- main: уникальный главный контент страницы. Должен встречаться один раз. -->
+  <main id="content">
+    <!-- section: логически обособленный блок. Используем для смысловых разделов внутри main. -->
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">О издательстве</h2>
+      <!-- mark: выделение важного фрагмента текста без изменения смысла. -->
+      <p>Мы выпускаем художественную и научно‑популярную литературу, поддерживаем дебюты и переиздаём классику. Уже <mark>25 лет</mark> с вами.</p>
+    </section>
+
+    <!-- section: блок новинок. Внутри — независимые материалы (article) о конкретных книгах. -->
+    <section id="new" aria-labelledby="new-heading">
+      <h2 id="new-heading">Новинки сезона</h2>
+
+      <!-- article: самостоятельный завершённый материал — карточка книги, которую можно повторно использовать, например, в ленте. -->
+      <article aria-labelledby="book1-title">
+        <!-- header внутри article: заголовочная часть конкретной статьи/карточки. -->
+        <header>
+          <h3 id="book1-title">«Сад на крыше»</h3>
+          <!-- time: машинно‑читаемая дата выхода книги через атрибут datetime. -->
+          <p>Дата выхода: <time datetime="2025-08-15">15 августа 2025</time></p>
+        </header>
+
+        <!-- figure: медиа, связанное с контентом статьи; figcaption — подпись к иллюстрации. -->
+        <figure>
+          <img src="https://1dacha-sad.com/wp-content/uploads/2013/07/DSCF3244.jpg" alt="Обложка книги «Сад на крыше»" />
+          <figcaption>Обложка романа «Сад на крыше».</figcaption>
+        </figure>
+
+        <p>Городская история о том, как <mark>маленькие изменения</mark> приводят к большим переменам.</p>
+
+        <!-- details/summary: сворачиваемый блок дополнительной информации; summary — видимый заголовок. -->
+        <details>
+          <summary>Аннотация и спецификация</summary>
+          <p>Объём: 320 стр., твёрдый переплёт. ISBN 978‑5‑00000‑000‑0.</p>
+        </details>
+
+        <!-- footer внутри article: метаданные материала (автор, жанр и т. п.). -->
+        <footer>
+          <p>Автор: умная тетя • Жанр: Современная проза</p>
+        </footer>
+      </article>
+
+      <!-- article: ещё один независимый материал — вторая новинка. -->
+      <article aria-labelledby="book2-title">
+        <header>
+          <h3 id="book2-title">«Карта звёзд»</h3>
+          <p>Дата выхода: <time datetime="2025-09-01">1 сентября 2025</time></p>
+        </header>
+        <figure>
+          <img src="https://4glaza.ru/upload/medialibrary/058/qepgiorj77ktrkori9qg905rfuvgevt8/articles-karta-zvezdnogo-neba-yuzhnogo-polushariya.jpg" alt="Обложка книги «Карта звёзд»" />
+          <figcaption>Научно‑популярная книга о небе над нами.</figcaption>
+        </figure>
+        <p>Путеводитель по ночному небу, написанный астрофизиком, — от созвездий до наблюдений с балкона.</p>
+        <details>
+          <summary>Посмотреть содержание</summary>
+          <ul>
+            <li>Как читать карту неба</li>
+            <li>Телескопы для начинающих</li>
+            <li>Лунные и солнечные затмения</li>
+          </ul>
+        </details>
+        <footer>
+          <p>Автор: умный дядя • Жанр: Научпоп</p>
+        </footer>
+      </article>
+    </section>
+
+    <!-- section: блок об авторах. Каждый автор — отдельный article. -->
+    <section id="authors" aria-labelledby="authors-heading">
+      <h2 id="authors-heading">Наши авторы</h2>
+
+      <!-- article: самостоятельный материал об авторе. -->
+      <article aria-labelledby="author1">
+        <header>
+          <h3 id="author1">умная тетя</h3>
+        </header>
+        <p>Лауреат премии «крутая премия» <time datetime="2024">2024</time>. Пишет городские истории и эссе.</p>
+        <!-- aside: сопутствующая, но не основная информация, связанная с article (факт/блок‑вставка). -->
+        <aside>
+          <p><mark>Факт:</mark> Три книги автора вошли в топ‑10 продаж в 2023 году.</p>
+        </aside>
+      </article>
+
+      <article aria-labelledby="author2">
+        <header>
+          <h3 id="author2">умный дядя</h3>
+        </header>
+        <p>Астрофизик и популяризатор науки. Исследует, как рассказать о космосе простыми словами.</p>
+        <aside>
+          <p>Проводит открытые наблюдения звёздного неба <time datetime="2025-10">осенью 2025</time>.</p>
+        </aside>
+      </article>
+    </section>
+
+    <!-- section: события издательства с датами и разворачиваемыми подробностями. -->
+    <section id="events" aria-labelledby="events-heading">
+      <h2 id="events-heading">События</h2>
+
+      <!-- article: отдельное мероприятие как автономный материал. -->
+      <article aria-labelledby="event1">
+        <header>
+          <h3 id="event1">Презентация «Карта звёзд»</h3>
+        </header>
+        <p>Ждём вас <time datetime="2025-09-20T18:00">20 сентября 2025, 18:00</time> в магазине «Читай‑город».</p>
+        <details>
+          <summary>Подробнее о программе</summary>
+          <p>Встреча с автором, автограф‑сессия, розыгрыш любительского телескопа.</p>
+        </details>
+      </article>
+
+      <article aria-labelledby="event2">
+        <header>
+          <h3 id="event2">Круглый стол «Будущее бумажной книги»</h3>
+        </header>
+        <p>Дискуссия состоится <time datetime="2025-11-05T16:00">5 ноября 2025, 16:00</time> в нашем пресс‑центре.</p>
+        <details>
+          <summary>Состав участников</summary>
+          <p>Издатели, библиотекари, писатели и технологические предприниматели.</p>
+        </details>
+      </article>
+    </section>
+
+    <!-- section: контакты. Внутри — aside как боковая вставка "Подписка". -->
+    <section id="contacts" aria-labelledby="contacts-heading">
+      <h2 id="contacts-heading">Контакты</h2>
+      <p>Почта редакции: <a href="mailto:ooooooo.example">ooooooo.example</a></p>
+
+      <!-- aside: дополнительный блок, связанный с разделом — форма подписки. -->
+      <aside aria-label="Подписка на новости">
+        <h3>Подписка на новости</h3>
+        <p>Получайте анонсы новинок раз в месяц.</p>
+        <form>
+          <label for="email">E‑mail:</label>
+          <input type="email" id="email" name="email" required />
+          <button type="submit">Подписаться</button>
+        </form>
+      </aside>
+    </section>
+  </main>
+
+  <!-- footer: общий «подвал» сайта. Содержит повторную навигацию и правовую информацию. -->
+  <footer>
+    <!-- nav внутри footer: служебная навигация (повторение меню/короткие ссылки). -->
+    <nav aria-label="Навигация в подвале">
+      <ul>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#new">Новинки</a></li>
+        <li><a href="#authors">Авторы</a></li>
+        <li><a href="#events">События</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <!-- time: текущий год как машинно‑читаемое значение. -->
+    <p>&copy; <time datetime="2025">2025</time> Издательство «владик». Все права защищены.</p>
+  </footer>
+</body>
+</html>
